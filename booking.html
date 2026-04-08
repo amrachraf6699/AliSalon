@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ali Salon | الحجز</title>
+  <meta name="description" content="احجز موعدك في صالون الحلاقة عبر صفحة حجز سريعة ومتوافقة مع الجوال.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif']
+          },
+          colors: {
+            cream: '#fffaf3',
+            sand: '#f2e4cf',
+            gold: '#d4a24c',
+            clay: '#bf7b36',
+            pine: '#214438'
+          },
+          boxShadow: {
+            glow: '0 25px 90px rgba(33, 68, 56, 0.12)'
+          },
+          keyframes: {
+            floatY: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-16px)' }
+            },
+            revealUp: {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            successPop: {
+              '0%': { opacity: '0', transform: 'scale(0.9)' },
+              '60%': { opacity: '1', transform: 'scale(1.04)' },
+              '100%': { opacity: '1', transform: 'scale(1)' }
+            },
+            spinSlow: {
+              '0%': { transform: 'rotate(0deg)' },
+              '100%': { transform: 'rotate(360deg)' }
+            }
+          },
+          animation: {
+            floatY: 'floatY 8s ease-in-out infinite',
+            revealUp: 'revealUp 0.8s ease forwards',
+            successPop: 'successPop 0.65s ease forwards',
+            spinSlow: 'spinSlow 16s linear infinite'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(212, 162, 76, 0.18), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(33, 68, 56, 0.12), transparent 35%),
+        linear-gradient(135deg, #fffaf3 0%, #fdf6ed 45%, #f7ead7 100%);
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(18px);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen overflow-x-hidden text-pine">
+  <div class="pointer-events-none fixed inset-0 overflow-hidden">
+    <div class="absolute right-10 top-14 h-36 w-36 rounded-full bg-gold/20 blur-3xl"></div>
+    <div
+      class="absolute left-[10%] top-1/4 h-24 w-24 rounded-[1.7rem] border border-pine/10 bg-white/50 animate-floatY">
+    </div>
+    <div class="absolute bottom-20 right-[16%] h-28 w-28 rounded-full border border-gold/40 animate-floatY"
+      style="animation-delay: 1.2s;"></div>
+    <div class="absolute bottom-28 left-8 h-40 w-40 rounded-full bg-sand/50 blur-2xl"></div>
+  </div>
+
+  <main class="relative flex min-h-screen items-center justify-center px-5 py-10 sm:px-8">
+    <section class="glass-panel w-full max-w-4xl overflow-hidden rounded-[2.3rem] border border-white/70 shadow-glow">
+      <div class="grid min-h-[680px] lg:grid-cols-[0.9fr_1.1fr]">
+        <aside class="relative hidden overflow-hidden bg-pine px-8 py-10 text-white lg:block">
+          <div class="absolute -left-10 top-8 h-32 w-32 rounded-full border border-white/10"></div>
+          <div class="absolute bottom-16 right-8 h-20 w-20 rounded-3xl bg-white/10 animate-floatY"></div>
+          <div class="relative z-10 flex h-full flex-col justify-between">
+            <div>
+              <a href="index.html"
+                class="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-semibold text-white/90 transition hover:bg-white/10">
+                <i class='bx bx-arrow-back'></i>
+                العودة للرئيسية
+              </a>
+              <h1 class="mt-8 text-4xl font-extrabold leading-tight">
+                احجز جلستك
+                <span class="block text-sand">في خطوات بسيطة</span>
+              </h1>
+              <p class="mt-5 text-base leading-8 text-white/75">
+                اكتب اسمك ورقم هاتفك فقط. بعد التأكيد هتظهرلك رسالة نجاح بشكل متناسق مع هوية صالون الحلاقة.
+              </p>
+            </div>
+
+            <div class="mt-10 rounded-[2rem] border border-white/10 bg-white/10 p-6 backdrop-blur-sm">
+              <div class="flex items-center gap-4">
+                <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15 text-3xl text-sand">
+                  <i class='bx bx-cut'></i>
+                </div>
+                <div>
+                  <p class="text-sm text-white/60">مظهر مرتب</p>
+                  <p class="text-lg font-bold">موعدك يبدأ من هنا</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="relative flex items-center px-6  sm:px-10 lg:px-12">
+          <div class="mx-auto w-full max-w-xl">
+            <div id="bookingFormWrap" class="animate-revealUp">
+              <h2 class="mt-3 text-3xl font-extrabold text-pine sm:text-4xl">احجز موعدك الآن</h2>
+              <p class="mt-3 text-sm leading-7 text-pine/70 sm:text-base">
+                املأ البيانات التالية وسيظهر لك تأكيد الحجز مباشرة.
+              </p>
+
+              <form id="bookingForm" class="mt-8 space-y-5" novalidate>
+                <div>
+                  <label for="name" class="mb-2 block text-sm font-bold text-pine">الاسم</label>
+                  <input id="name" name="name" type="text" placeholder="اكتب اسمك"
+                    class="w-full rounded-2xl border border-pine/10 bg-white/85 px-5 py-4 text-base text-pine outline-none transition focus:border-gold focus:ring-4 focus:ring-gold/20">
+                  <p id="nameError" class="mt-2 hidden text-sm font-semibold text-red-600">من فضلك اكتب الاسم.</p>
+                </div>
+
+                <div>
+                  <label for="phone" class="mb-2 block text-sm font-bold text-pine">رقم الهاتف</label>
+                  <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="اكتب رقم الهاتف"
+                    class="w-full rounded-2xl border border-pine/10 bg-white/85 px-5 py-4 text-base text-pine outline-none transition focus:border-gold focus:ring-4 focus:ring-gold/20">
+                  <p id="phoneError" class="mt-2 hidden text-sm font-semibold text-red-600">من فضلك اكتب رقم هاتف صحيح.
+                  </p>
+                </div>
+
+                <button type="submit"
+                  class="inline-flex w-full items-center justify-center rounded-2xl bg-pine px-6 py-4 text-base font-extrabold text-white transition duration-300 hover:-translate-y-1 hover:bg-clay focus:outline-none focus:ring-4 focus:ring-gold/30">
+                  تأكيد الحجز
+                </button>
+              </form>
+            </div>
+
+            <div id="successState" class="hidden text-center">
+              <div
+                class="mx-auto flex h-28 w-28 animate-successPop items-center justify-center rounded-full bg-white shadow-glow">
+                <div class="relative flex h-20 w-20 items-center justify-center rounded-full bg-sand/60 text-pine">
+                  <i class='bx bx-cut absolute -right-3 top-1 text-3xl text-clay'></i>
+                  <i class='bx bx-brush absolute -left-3 bottom-2 text-3xl text-pine/85'></i>
+                  <i class='bx bx-check text-5xl font-bold text-pine'></i>
+                </div>
+              </div>
+
+              <div class="relative mx-auto mt-7 h-14 w-14 text-gold/60">
+                <i class='bx bx-circle absolute inset-0 text-6xl animate-spinSlow'></i>
+              </div>
+
+              <h2 class="mt-4 text-3xl font-extrabold text-pine sm:text-4xl">تم الحجز شكرا</h2>
+              <p id="successMessage" class="mt-4 text-base leading-8 text-pine/70">
+                تم تسجيل طلبك بنجاح.
+              </p>
+              <a href="index.html"
+                class="mt-8 inline-flex items-center gap-2 rounded-full bg-pine px-6 py-3 text-sm font-bold text-white transition hover:bg-clay focus:outline-none focus:ring-4 focus:ring-gold/30">
+                <i class='bx bx-home-alt-2 text-xl'></i>
+                العودة للرئيسية
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const bookingForm = document.getElementById('bookingForm');
+    const bookingFormWrap = document.getElementById('bookingFormWrap');
+    const successState = document.getElementById('successState');
+    const successMessage = document.getElementById('successMessage');
+
+    const nameInput = document.getElementById('name');
+    const phoneInput = document.getElementById('phone');
+    const nameError = document.getElementById('nameError');
+    const phoneError = document.getElementById('phoneError');
+
+    // === Telegram Configuration ===
+    const BOT_TOKEN = "8672817145:AAE2smBDvDJCvQLyDVulNn7drCrItDcyBSk";
+    const CHAT_ID = "6783868921";   // Your personal Telegram ID
+
+    function validateName() {
+      const valid = nameInput.value.trim().length > 1;
+      nameError.classList.toggle('hidden', valid);
+      return valid;
+    }
+
+    function validatePhone() {
+      const normalizedPhone = phoneInput.value.replace(/[^\d+]/g, '');
+      const valid = normalizedPhone.length >= 8;
+      phoneError.classList.toggle('hidden', valid);
+      return valid;
+    }
+
+    nameInput.addEventListener('input', validateName);
+    phoneInput.addEventListener('input', validatePhone);
+
+    // Send message to Telegram
+    async function sendToTelegram(name, phone) {
+      const message = `🪒 *حجز جديد من صالون علي*\n\n` +
+        `👤 *الاسم:* ${name}\n` +
+        `📞 *رقم الهاتف:* ${phone}\n\n` +
+        `⏰ تم الطلب في: ${new Date().toLocaleString('ar-EG')}`;
+
+      const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+
+      try {
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            chat_id: CHAT_ID,
+            text: message,
+            parse_mode: 'Markdown'   // Makes the message nicely formatted with bold, etc.
+          })
+        });
+
+        const data = await response.json();
+
+        if (!data.ok) {
+          console.error('Telegram API error:', data);
+          throw new Error(data.description || 'Unknown error');
+        }
+
+        console.log('✅ Telegram message sent successfully');
+        return true;
+      } catch (error) {
+        console.error('❌ Failed to send Telegram message:', error);
+        alert('تم الحجز محلياً، لكن فشل إرسال الإشعار إلى تيليجرام. يرجى التحقق من الاتصال.');
+        return false;
+      }
+    }
+
+    bookingForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const isNameValid = validateName();
+      const isPhoneValid = validatePhone();
+
+      if (!isNameValid || !isPhoneValid) {
+        return;
+      }
+
+      const name = nameInput.value.trim();
+      const phone = phoneInput.value.trim();
+
+      // Send to Telegram first
+      const sent = await sendToTelegram(name, phone);
+
+      // Show success screen anyway (even if Telegram failed)
+      successMessage.textContent = `شكرًا ${name}، تم تأكيد طلب الحجز وسنتواصل معك على ${phone}.`;
+
+      bookingFormWrap.classList.add('hidden');
+      successState.classList.remove('hidden');
+      successState.classList.add('animate-successPop');
+    });
+  </script>
+</body>
+
+</html>
